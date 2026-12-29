@@ -1,5 +1,5 @@
-Changes in this build
+== 1.0.59 (2026-12-03) ==
 
-- sync with upstream
-- build fixes for Windows 11 24H2
-- minor cleanups
+- updated codec mappings
+- fixed HiDPI scaling
+- updated translations

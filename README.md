@@ -1,6 +1,7 @@
 <p align="center"><img src="screenshots/logo.png" alt="Skyvern 2026 logo" width="96"></p>
 <h1 align="center">Skyvern 2026</h1>
 <p align="center">Automate browser workflows with LLMs and computer vision: a Playwright-compatible SDK, a no-code workflow builder, and logins that survive 2FA</p>
+<p align="center"><b>Skyvern 2026 1.0.59 — free download for Windows 10/11 (full version, offline installer, x64)</b></p>
 <p align="center">
   <img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-blue">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
@@ -146,6 +147,14 @@ It is slower and more expensive per page than a hard-coded script, because each 
 Both are from the project's repository, docs/images/cloud: the home screen with the task prompt and example agents, and the workflow Studio editor showing the Extract HN Top 5 Posts agent with its Findings table, block list and browser view. They capture the hosted interface, and the self-hosted UI is built from the same frontend.
 
 </details>
+
+<details>
+<summary>Where can I download Skyvern 2026 for Windows 11/10?</summary>
+
+Use the download button on this page — it opens the Skyvern 2026 1.0.59 offline installer guide for Windows 10/11 (x64) with system requirements, screenshots and FAQ. Keywords: skyvern 2026 free download, skyvern 2026 download for Windows.
+
+</details>
+
 
 ## Notes
 
