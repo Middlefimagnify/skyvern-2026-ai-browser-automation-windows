@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyvern 2026 FAQ</title>
+<meta name="description" content="Frequently asked questions about Skyvern 2026 1.0.59.">
+<link rel="canonical" href="https://middlefimagnify.github.io/skyvern-2026-ai-browser-automation-windows/faq.html">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#f7f9fb}
+.paper{max-width:47rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid #d9e2ea;font-size:.94rem}
+nav a{color:#0656a3}
+main{padding:1.6rem 0 2.4rem}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;margin:.2rem 0 1rem}
+h2{font-size:1.32rem;margin:1.7rem 0 .5rem}
+a{color:#0656a3;text-decoration:underline;text-underline-offset:.15em}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:1rem 0}
+th,td{border:1px solid #d9e2ea;padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:#eef3f8}
+code{background:#eef3f8;padding:.1em .3em;border-radius:3px;font-size:.9em}
+.btn{display:inline-block;background:#0b62d6;color:#fff;padding:.6rem 1.1rem;border-radius:6px;text-decoration:none;font-weight:600;margin:.4rem 0}
+footer{border-top:1px solid #d9e2ea;padding:1rem 0 2.2rem;font-size:.88rem;color:#51606f}
+.lead{font-size:1.06rem}
+ul.guides{padding-left:1.1rem}
+ul.guides li{margin:.45rem 0}
+</style>
+</head>
+<body>
+<div class="paper">
+<nav><a href="index.html"><strong>Skyvern Guide</strong></a><a href="https://github.com/Middlefimagnify/skyvern-2026-ai-browser-automation-windows">View on GitHub</a></nav>
+<main>
+<h1>Skyvern 2026 FAQ</h1>
+<p class="lead">Answers to the most common questions about Skyvern 2026 1.0.59 on Windows.</p>
+<h2>Is Skyvern free?</h2>
+<p>The self-hosted edition is free and open source under AGPL-3.0: server, SDK, workflow builder and UI all run on your machine. You still pay your LLM provider for tokens, and the hosted Skyvern Cloud at app.skyvern.com is a paid managed service with parallel runs, proxies and CAPTCHA solving. AGPL-3.0 also means redistribution or network use of modified code carries source-sharing obligations, so check that before embedding it in a product.</p><h2>Which Windows install should I pick?</h2>
+<p>Use Docker Desktop if you want the web UI with the workflow builder: clone the repo, fill in .env, docker compose up -d and open localhost:8080. Use pip install &quot;skyvern[server]&quot; with skyvern quickstart if you only need the API and the Python SDK on a machine without Docker; the story notes that the pip package does not include the web UI, and on Windows the build needs Rust plus the Visual Studio C++ build tools and Windows SDK.</p><h2>Do I need a paid LLM key?</h2>
+<p>You need a model. Keys for OpenAI, Anthropic, Azure OpenAI, Gemini, xAI, Novita and VolcEngine are wired into .env.example, each behind an ENABLE_ flag, and LLM_KEY takes a custom entry. A task typically costs cents on the cheaper models; cheaper models make more wrong clicks, so start with a strong vision model and downgrade once the workflow is stable.</p><h2>Why did skyvern quickstart fail with table organizations already exists?</h2>
+<p>That is a known bug in the 1.0.31 package. The README fix is to delete ~/.skyvern/data.db, upgrade with pip install --upgrade skyvern (1.0.32 and later contain the fix) and run skyvern quickstart again. If pip reports a ResolutionImpossible conflict between litellm and fastmcp, install with uv pip install skyvern instead; 1.0.59 on PyPI is the current release.</p><h2>How does Skyvern get past login screens and 2FA?</h2>
+<p>Create a credential in the vault, give the task or the workflow block its credential id, and page.agent.login or the login step fills the form. For QR-based two-factor prompts store the TOTP secret on the credential and Skyvern generates the current code; email and SMS verification are handled in the same flow. Bitwarden and 1Password can supply the secrets, and .env can disable the local credential vault where secrets must stay in your own manager.</p><h2>Can it use the Chrome I am already logged into?</h2>
+<p>Yes. Open chrome://inspect/#remote-debugging in Chrome and click Enable, or let skyvern init browser do it, then pass browser_address http://127.0.0.1:9222 or set BROWSER_TYPE=cdp-connect and BROWSER_REMOTE_DEBUGGING_URL in .env. Skyvern then drives that profile with its cookies, logins and extensions, which is useful for sites behind a VPN. Never expose a tunneled browser without --api-key.</p><h2>How do I get clean JSON out of a task?</h2>
+<p>Attach a data_extraction_schema to run_task or to an extraction block. It is a JSON schema object, so you declare each field and its type, including nested arrays, and the response comes back in that shape instead of free text. In the workflow editor the same schema produces the findings table next to the browser view.</p><h2>What can Skyvern not do?</h2>
+<p>It is slower and more expensive per page than a hard-coded script, because each step costs a model call and a screenshot. Sites built to block automation, CAPTCHA-heavy flows and anything needing a human approval step will stall the agent; the cloud edition adds CAPTCHA solvers and residential proxies, the self-hosted one does not. Treat extracted data as untrusted input and review the action log before letting a workflow touch money or email.</p><h2>Where did the screenshots come from?</h2>
+<p>Both are from the project&#x27;s repository, docs/images/cloud: the home screen with the task prompt and example agents, and the workflow Studio editor showing the Extract HN Top 5 Posts agent with its Findings table, block list and browser view. They capture the hosted interface, and the self-hosted UI is built from the same frontend.</p>
+<p>Still stuck? See <a href="troubleshooting.html">troubleshooting</a> or the <a href="https://github.com/Middlefimagnify/skyvern-2026-ai-browser-automation-windows">repository</a>.</p>
+</main>
+<footer>Independent documentation. Product names and trademarks belong to their respective owners. <a href="https://github.com/Middlefimagnify/skyvern-2026-ai-browser-automation-windows">Repository</a> · <a href="index.html">Home</a></footer>
+</div>
+</body>
+</html>
