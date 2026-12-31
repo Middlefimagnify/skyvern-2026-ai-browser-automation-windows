@@ -11,7 +11,7 @@
 <p align="center"><a href="#screenshots">Screenshots</a> · <a href="#features">Features</a> · <a href="#how-to-install">How to install</a> · <a href="#requirements">Requirements</a> · <a href="#faq">FAQ</a></p>
 
 <p align="center">
-  <a href="https://software-expert.cc/download_skyvern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_skyvern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 Skyvern is an open-source browser automation agent from Skyvern-AI. Instead of XPath selectors and hand-written scripts, it hands screenshots and the DOM tree to a vision language model, which decides what to click, type and read next; Playwright carries the action out. The repository github.com/Skyvern-AI/skyvern had 23,783 stars and 2,299 forks on 28 December 2026, its last push was the same day, and the code is licensed AGPL-3.0. The latest release is v1.0.59, published on 19 December 2026, and the same 1.0.59 package is on PyPI with a Python requirement of 3.11.5 and up.
@@ -27,7 +27,7 @@ The workflow builder chains tasks into a reusable agent: a run has a goal, input
 ![Skyvern workflow Studio editor for the Extract HN Top 5 Posts agent: block palette on the left, Findings table with titles, URLs and points, Editor tab and live Browser view](screenshots/skyvern-2026-2.jpg)
 
 <p align="center">
-  <a href="https://software-expert.cc/download_skyvern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_skyvern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 ## Features
@@ -160,7 +160,7 @@ Use the download button on this page — it opens the Skyvern 2026 1.0.59 offlin
 Independent build. This Windows package was assembled by independent maintainers and is not an official release from the vendor named above. Product names and logos belong to their owners, and nothing here implies endorsement. The build is provided as is, without warranty of any kind.
 
 <p align="center">
-  <a href="https://software-expert.cc/download_skyvern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_skyvern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 ## Credits
